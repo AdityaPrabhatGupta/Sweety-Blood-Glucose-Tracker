@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build output and logs
+dist/
+coverage/
+npm-debug.log*
+
+# Prisma generated client output (if configured with a custom output path)
+server/prisma/generated/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
