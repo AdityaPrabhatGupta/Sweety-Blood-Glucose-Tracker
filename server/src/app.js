@@ -1,13 +1,33 @@
+import 'dotenv/config'
+import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import express from 'express'
+import { prisma } from './lib/prisma.js'
+import { createAuthRouter } from './routes/authRoutes.js'
 
-const app = express()
+export function createApp({ prisma: database = prisma } = {}) {
+  const app = express()
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
-app.use(express.json())
+  app.use(
+    cors({
+      origin: process.env.CLIENT_URL || 'http://localhost:5173',
+      credentials: true,
+    }),
+  )
+  app.use(express.json())
+  app.use(cookieParser())
 
-app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok' })
-})
+  app.get('/api/health', (_req, res) => {
+    res.status(200).json({ status: 'ok' })
+  })
 
-export default app
+  app.use('/api/auth', createAuthRouter({ prisma: database }))
+
+  app.use((_err, _req, res, _next) => {
+    res.status(500).json({ error: 'Internal server error.' })
+  })
+
+  return app
+}
+
+export default createApp()
