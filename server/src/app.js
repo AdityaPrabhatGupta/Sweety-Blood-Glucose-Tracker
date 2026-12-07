@@ -4,6 +4,7 @@ import cors from 'cors'
 import express from 'express'
 import { prisma } from './lib/prisma.js'
 import { createAuthRouter } from './routes/authRoutes.js'
+import { createReadingRouter } from './routes/readingRoutes.js'
 
 export function createApp({ prisma: database = prisma } = {}) {
   const app = express()
@@ -22,6 +23,7 @@ export function createApp({ prisma: database = prisma } = {}) {
   })
 
   app.use('/api/auth', createAuthRouter({ prisma: database }))
+  app.use('/api/readings', createReadingRouter({ prisma: database }))
 
   app.use((_err, _req, res, _next) => {
     res.status(500).json({ error: 'Internal server error.' })
